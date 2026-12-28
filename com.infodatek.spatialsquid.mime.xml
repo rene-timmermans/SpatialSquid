@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-sofa">
+    <comment>SOFA acoustic profile (AES69)</comment>
+    <comment xml:lang="nl">Akoestisch SOFA-profiel (AES69)</comment>
+    <sub-class-of type="application/x-hdf"/>
+    <glob pattern="*.sofa"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,46 @@
+Source: spatialsquid
+Section: sound
+Priority: optional
+Maintainer: René Timmermans <rene.timmermans@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               ninja-build,
+               extra-cmake-modules (>= 6.11),
+               qt6-base-dev (>= 6.8),
+               libkf6config-dev (>= 6.11),
+               libkf6coreaddons-dev,
+               libkf6i18n-dev,
+               libkf6xmlgui-dev,
+               libkf6configwidgets-dev,
+               libkf6widgetsaddons-dev,
+               libkf6iconthemes-dev,
+               libkf6crash-dev,
+               libmysofa-dev,
+               pkgconf,
+               gettext,
+               appstream,
+               python3,
+               pipewire,
+               wireplumber,
+               libspa-0.2-modules-extra | libspa-0.2-modules (<< 1.5),
+Standards-Version: 4.7.0
+Homepage: https://github.com/rene-timmermans/SpatialSquid
+Rules-Requires-Root: no
+
+Package: spatialsquid
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         pipewire,
+         pipewire-bin,
+         wireplumber,
+         libspa-0.2-modules-extra | libspa-0.2-modules (<< 1.5),
+         systemd,
+         shared-mime-info,
+         hicolor-icon-theme,
+         desktop-file-utils,
+Recommends: breeze, breeze-icon-theme, pipewire-audio
+Description: Spatial sound for headphones with AES69 (SOFA) profiles
+ SpatialSquid manages AES69 (SOFA) profiles, places virtual speakers around
+ your head and plays all sound through them with PipeWire. Built with KDE
+ Frameworks 6.

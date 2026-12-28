@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/kxmlgui5/spatialsquid">
+    <file>spatialsquidui.rc</file>
+  </qresource>
+  <qresource prefix="/icons">
+    <file alias="spatialsquid.png">../icons/256-apps-com.infodatek.spatialsquid.png</file>
+  </qresource>
+</RCC>

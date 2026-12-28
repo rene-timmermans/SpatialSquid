@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component type="desktop-application">
+  <id>com.infodatek.spatialsquid</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>SpatialSquid</name>
+  <summary>Spatial sound for headphones with SOFA profiles</summary>
+  <summary xml:lang="nl">Ruimtelijk geluid voor hoofdtelefoons met SOFA-profielen</summary>
+  <description>
+    <p>SpatialSquid manages AES69 (SOFA) profiles, places virtual speakers around your head and plays all sound through them with PipeWire.</p>
+    <p xml:lang="nl">SpatialSquid beheert AES69-profielen (SOFA), zet virtuele luidsprekers om je hoofd en speelt al het geluid daardoor af met PipeWire.</p>
+  </description>
+  <developer id="com.infodatek">
+    <name>René Timmermans</name>
+  </developer>
+  <url type="homepage">https://github.com/rene-timmermans/SpatialSquid</url>
+  <url type="bugtracker">https://github.com/rene-timmermans/SpatialSquid/issues</url>
+  <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Profiles with their measured directions and what each ear hears</caption>
+      <caption xml:lang="nl">Profielen met de gemeten richtingen en wat elk oor hoort</caption>
+      <image type="source" width="1100" height="780">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/profiles.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Virtual speakers around your head</caption>
+      <caption xml:lang="nl">Virtuele luidsprekers om je hoofd</caption>
+      <image type="source" width="1100" height="780">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/speakers.png</image>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">com.infodatek.spatialsquid.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2026-12-28">
+      <description>
+        <p>The first version: spatial sound for your headphones with AES69 (SOFA) profiles.</p>
+      </description>
+    </release>
+  </releases>
+</component>

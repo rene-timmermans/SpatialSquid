@@ -1,0 +1,1010 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatialsquid\n"
+"Report-Msgid-Bugs-To: rene.timmermans@gmail.com\n"
+"POT-Creation-Date: 2026-12-28 16:12+0100\n"
+"PO-Revision-Date: 2026-12-28 16:00+0100\n"
+"Last-Translator: René Timmermans <rene.timmermans@gmail.com>\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: /tmp/tmp.ZWDBr9vIDh/rc.cpp:1
+#, kde-format
+msgid "&Profile"
+msgstr "&Profiel"
+
+#: /tmp/tmp.ZWDBr9vIDh/rc.cpp:2
+#, kde-format
+msgid "S&etup"
+msgstr "&Opstelling"
+
+#: /tmp/tmp.ZWDBr9vIDh/rc.cpp:3
+#, kde-format
+msgid "Main Toolbar"
+msgstr "Hoofdwerkbalk"
+
+#: src/aboutdialog.cpp:29
+#, kde-format
+msgctxt "@title:window"
+msgid "About %1"
+msgstr "Over %1"
+
+#: src/aboutdialog.cpp:42
+#, kde-format
+msgctxt "@info"
+msgid "Built with Qt %1 and KDE Frameworks %2."
+msgstr "Gemaakt met Qt %1 en KDE Frameworks %2."
+
+#: src/aboutdialog.cpp:53
+#, kde-format
+msgctxt "@title who made the application"
+msgid "Made by"
+msgstr "Gemaakt door"
+
+#: src/aboutdialog.cpp:54
+#, kde-format
+msgctxt "@info"
+msgid "with Claude (Anthropic)"
+msgstr "met Claude (Anthropic)"
+
+#: src/aboutdialog.cpp:55
+#, kde-format
+msgctxt "@title"
+msgid "License"
+msgstr "Licentie"
+
+#: src/aboutdialog.cpp:56
+#, kde-format
+msgctxt "@info"
+msgid "Free software under the GNU General Public License, version 3 or later."
+msgstr "Vrije software onder de GNU General Public License, versie 3 of later."
+
+#: src/aboutdialog.cpp:57
+#, kde-format
+msgctxt "@title"
+msgid "Website"
+msgstr "Website"
+
+#: src/audioengine.cpp:188
+#, kde-format
+msgid ""
+"PipeWire does not answer. Is the sound of this session handled by PipeWire?"
+msgstr ""
+"PipeWire reageert niet. Wordt het geluid van deze sessie door PipeWire "
+"geregeld?"
+
+#: src/audioengine.cpp:239
+#, kde-format
+msgid ""
+"The spatial sound did not start. PipeWire says:\n"
+"%1"
+msgstr ""
+"Het ruimtelijke geluid is niet gestart. PipeWire meldt:\n"
+"%1"
+
+#: src/audioengine.cpp:291
+#, kde-format
+msgid "The profile %1 cannot be read."
+msgstr "Het profiel %1 kan niet worden gelezen."
+
+#: src/audioengine.cpp:295 src/audioengine.cpp:446
+#, kde-format
+msgid "The configuration cannot be written to %1."
+msgstr "De configuratie kan niet naar %1 worden geschreven."
+
+#: src/audioengine.cpp:319
+#, kde-format
+msgid "The service cannot be started: %1"
+msgstr "De dienst kan niet worden gestart: %1"
+
+#: src/audioengine.cpp:405
+#, kde-format
+msgid "The default device cannot be changed: %1"
+msgstr "Het standaardapparaat kan niet worden gewijzigd: %1"
+
+#: src/audioengine.cpp:454
+#, kde-format
+msgid "Starting at login cannot be changed: %1"
+msgstr "Starten bij het aanmelden kan niet worden gewijzigd: %1"
+
+#: src/audioengine.cpp:469
+#, kde-format
+msgid "The test sound cannot be written: %1"
+msgstr "Het testgeluid kan niet worden weggeschreven: %1"
+
+#: src/audioengine.cpp:490 src/audioengine.cpp:496
+#, kde-format
+msgid "The test sound cannot be played: %1"
+msgstr "Het testgeluid kan niet worden afgespeeld: %1"
+
+#: src/language.cpp:121
+#, kde-format
+msgctxt "@item:inmenu language"
+msgid "System Default"
+msgstr "Systeemstandaard"
+
+#: src/main.cpp:37
+#, kde-format
+msgid "SpatialSquid"
+msgstr "SpatialSquid"
+
+#: src/main.cpp:39
+#, kde-format
+msgid "Spatial sound for headphones with AES69 (SOFA) profiles"
+msgstr "Ruimtelijk geluid voor hoofdtelefoons met AES69-profielen (SOFA)"
+
+#: src/main.cpp:41
+#, kde-format
+msgid "© 2026 Infodatek"
+msgstr "© 2026 Infodatek"
+
+#: src/main.cpp:50
+#, kde-format
+msgid "SOFA files to import"
+msgstr "SOFA-bestanden om te importeren"
+
+#: src/mainwindow.cpp:118
+#, kde-format
+msgctxt "@item name of a setup"
+msgid "Music"
+msgstr "Muziek"
+
+#: src/mainwindow.cpp:119
+#, kde-format
+msgctxt "@item name of a setup"
+msgid "Movies and games"
+msgstr "Films en games"
+
+#: src/mainwindow.cpp:133
+#, kde-format
+msgctxt "@title:tab"
+msgid "Profiles"
+msgstr "Profielen"
+
+#: src/mainwindow.cpp:134
+#, kde-format
+msgctxt "@title:tab"
+msgid "Speakers"
+msgstr "Luidsprekers"
+
+#: src/mainwindow.cpp:135
+#, kde-format
+msgctxt "@title:tab"
+msgid "Playback"
+msgstr "Weergave"
+
+#: src/mainwindow.cpp:168
+#, kde-format
+msgid ""
+"The saved setups could not be read and have been replaced. A copy was kept "
+"as setups.json.damaged."
+msgstr ""
+"De bewaarde opstellingen konden niet worden gelezen en zijn vervangen. Er is "
+"een kopie bewaard als setups.json.damaged."
+
+#: src/mainwindow.cpp:172
+#, kde-format
+msgid "These programs are needed for spatial sound but are not installed: %1"
+msgstr ""
+"Deze programma's zijn nodig voor ruimtelijk geluid, maar zijn niet "
+"geïnstalleerd: %1"
+
+#: src/mainwindow.cpp:193
+#, kde-format
+msgctxt "@action"
+msgid "Import Profiles…"
+msgstr "Profielen importeren…"
+
+#: src/mainwindow.cpp:194
+#, kde-format
+msgctxt "@action"
+msgid "Find Profiles Online"
+msgstr "Profielen zoeken op internet"
+
+#: src/mainwindow.cpp:197
+#, kde-format
+msgctxt "@action"
+msgid "Use This Profile"
+msgstr "Dit profiel gebruiken"
+
+#: src/mainwindow.cpp:198
+#, kde-format
+msgctxt "@action"
+msgid "Remove Profile"
+msgstr "Profiel verwijderen"
+
+#: src/mainwindow.cpp:201
+#, kde-format
+msgctxt "@action"
+msgid "Turn Spatial Sound On or Off"
+msgstr "Ruimtelijk geluid in- of uitschakelen"
+
+#: src/mainwindow.cpp:204
+#, kde-format
+msgctxt "@action"
+msgid "New Setup…"
+msgstr "Nieuwe opstelling…"
+
+#: src/mainwindow.cpp:205
+#, kde-format
+msgctxt "@action"
+msgid "Duplicate Setup"
+msgstr "Opstelling dupliceren"
+
+#: src/mainwindow.cpp:206
+#, kde-format
+msgctxt "@action"
+msgid "Rename Setup…"
+msgstr "Opstelling hernoemen…"
+
+#: src/mainwindow.cpp:207
+#, kde-format
+msgctxt "@action"
+msgid "Delete Setup"
+msgstr "Opstelling verwijderen"
+
+#: src/mainwindow.cpp:208
+#, kde-format
+msgctxt "@action"
+msgid "Reset Speakers"
+msgstr "Luidsprekers terugzetten"
+
+#: src/mainwindow.cpp:215
+#, kde-format
+msgctxt "@title:menu"
+msgid "Language"
+msgstr "Taal"
+
+#: src/mainwindow.cpp:271
+#, kde-format
+msgctxt "@label:listbox"
+msgid "&Setup:"
+msgstr "&Opstelling:"
+
+#: src/mainwindow.cpp:281
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Create, copy, rename or delete a setup"
+msgstr "Een opstelling maken, kopiëren, hernoemen of verwijderen"
+
+#: src/mainwindow.cpp:282
+#, kde-format
+msgctxt "@action:button"
+msgid "Manage Setups"
+msgstr "Opstellingen beheren"
+
+#: src/mainwindow.cpp:312
+#, kde-format
+msgctxt "@title:column"
+msgid "Database"
+msgstr "Database"
+
+#: src/mainwindow.cpp:312
+#, kde-format
+msgctxt "@title:column"
+msgid "Directions"
+msgstr "Richtingen"
+
+#: src/mainwindow.cpp:312
+#, kde-format
+msgctxt "@title:column"
+msgid "Profile"
+msgstr "Profiel"
+
+#: src/mainwindow.cpp:349
+#, kde-format
+msgctxt "@action:button"
+msgid "Use This Profile"
+msgstr "Dit profiel gebruiken"
+
+#: src/mainwindow.cpp:352
+#, kde-format
+msgctxt "@action:button"
+msgid "Listen"
+msgstr "Luisteren"
+
+#: src/mainwindow.cpp:354
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Plays noise that circles once around your head: front, left, rear, right"
+msgstr ""
+"Speelt ruis af die één keer om je hoofd draait: voor, links, achter, rechts"
+
+#: src/mainwindow.cpp:358
+#, kde-format
+msgctxt "@action:button"
+msgid "Stop"
+msgstr "Stoppen"
+
+#: src/mainwindow.cpp:402
+#, kde-format
+msgctxt "@label:listbox"
+msgid "&Layout:"
+msgstr "&Indeling:"
+
+#: src/mainwindow.cpp:420
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Terugzetten"
+
+#: src/mainwindow.cpp:421
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Puts every speaker back in its standard position, at its standard level"
+msgstr "Zet elke luidspreker terug op zijn standaardplek en standaardniveau"
+
+#: src/mainwindow.cpp:428
+#, kde-format
+msgctxt "@option:check"
+msgid "Move left and right together"
+msgstr "Links en rechts samen verplaatsen"
+
+#: src/mainwindow.cpp:433
+#, kde-format
+msgctxt "@title:column"
+msgid "Speaker"
+msgstr "Luidspreker"
+
+#: src/mainwindow.cpp:434
+#, kde-format
+msgctxt "@title:column"
+msgid "Angle"
+msgstr "Hoek"
+
+#: src/mainwindow.cpp:435
+#, kde-format
+msgctxt "@title:column"
+msgid "Height"
+msgstr "Hoogte"
+
+#: src/mainwindow.cpp:436
+#, kde-format
+msgctxt "@title:column"
+msgid "Distance"
+msgstr "Afstand"
+
+#: src/mainwindow.cpp:437
+#, kde-format
+msgctxt "@title:column"
+msgid "Level"
+msgstr "Niveau"
+
+#: src/mainwindow.cpp:455
+#, kde-format
+msgid ""
+"Angles run counterclockwise: 0° is ahead, 90° is left. Drag a speaker, or "
+"select it and use the arrow keys; double-click to hear it."
+msgstr ""
+"Hoeken lopen tegen de klok in: 0° is recht vooruit, 90° is links. Sleep een "
+"luidspreker, of selecteer hem en gebruik de pijltjestoetsen; dubbelklik om "
+"hem te horen."
+
+#: src/mainwindow.cpp:489
+#, kde-format
+msgctxt "@label:listbox"
+msgid "&Headphones:"
+msgstr "&Hoofdtelefoon:"
+
+#: src/mainwindow.cpp:496 src/mainwindow.cpp:895
+#, kde-format
+msgctxt "@item:valuesuffix decibel"
+msgid " dB"
+msgstr " dB"
+
+#: src/mainwindow.cpp:497
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Several speakers add up in each ear. Lower this when loud parts sound "
+"distorted."
+msgstr ""
+"In elk oor tellen meerdere luidsprekers bij elkaar op. Zet dit lager als "
+"harde stukken vervormd klinken."
+
+#: src/mainwindow.cpp:503
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "&Volume:"
+msgstr "&Volume:"
+
+#: src/mainwindow.cpp:505
+#, kde-format
+msgctxt "@option:check"
+msgid "Play all profiles equally loud"
+msgstr "Alle profielen even hard afspelen"
+
+#: src/mainwindow.cpp:514
+#, kde-format
+msgctxt "@item:inlistbox block size"
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: src/mainwindow.cpp:516
+#, kde-format
+msgctxt "@item:inlistbox block size"
+msgid "%1 sample"
+msgid_plural "%1 samples"
+msgstr[0] "%1 sample"
+msgstr[1] "%1 samples"
+
+#: src/mainwindow.cpp:518
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Small blocks take more processor time, large blocks less"
+msgstr "Kleine blokken kosten meer processortijd, grote blokken minder"
+
+#: src/mainwindow.cpp:525
+#, kde-format
+msgctxt "@label:listbox"
+msgid "&Block size:"
+msgstr "&Blokgrootte:"
+
+#: src/mainwindow.cpp:527
+#, kde-format
+msgid "These settings are the same for all setups."
+msgstr "Deze instellingen zijn voor alle opstellingen gelijk."
+
+#: src/mainwindow.cpp:530
+#, kde-format
+msgctxt "@option:check"
+msgid "Send the sound of all programs through SpatialSquid"
+msgstr "Het geluid van alle programma's via SpatialSquid afspelen"
+
+#: src/mainwindow.cpp:533
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Otherwise you choose SpatialSquid per program in the volume settings of "
+"Plasma"
+msgstr ""
+"Anders kies je SpatialSquid per programma in de volume-instellingen van "
+"Plasma"
+
+#: src/mainwindow.cpp:536
+#, kde-format
+msgctxt "@option:check"
+msgid "Turn on at login"
+msgstr "Inschakelen bij het aanmelden"
+
+#: src/mainwindow.cpp:560
+#, kde-format
+msgid "The setups cannot be saved. Is the disk full?"
+msgstr "De opstellingen kunnen niet worden bewaard. Is de schijf vol?"
+
+#: src/mainwindow.cpp:580
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name:"
+msgstr "Naam:"
+
+#: src/mainwindow.cpp:586
+#, kde-format
+msgctxt "@title:window"
+msgid "New Setup"
+msgstr "Nieuwe opstelling"
+
+#: src/mainwindow.cpp:599
+#, kde-format
+msgctxt "@item name of a copied setup"
+msgid "%1 (copy)"
+msgstr "%1 (kopie)"
+
+#: src/mainwindow.cpp:606
+#, kde-format
+msgctxt "@title:window"
+msgid "Rename Setup"
+msgstr "Opstelling hernoemen"
+
+#: src/mainwindow.cpp:621
+#, kde-format
+msgid "Delete the setup “%1”? This cannot be undone."
+msgstr "De opstelling “%1” verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+#: src/mainwindow.cpp:622
+#, kde-format
+msgctxt "@title:window"
+msgid "Delete Setup"
+msgstr "Opstelling verwijderen"
+
+#: src/mainwindow.cpp:638
+#, kde-format
+msgid ""
+"This setup has no usable profile. Choose one on the Profiles page first."
+msgstr ""
+"Deze opstelling heeft geen bruikbaar profiel. Kies er eerst een op het "
+"tabblad Profielen."
+
+#: src/mainwindow.cpp:691
+#, kde-format
+msgctxt "@info:status"
+msgid "Spatial sound is off"
+msgstr "Ruimtelijk geluid staat uit"
+
+#: src/mainwindow.cpp:695
+#, kde-format
+msgctxt "@info:status"
+msgid "Starting…"
+msgstr "Bezig met starten…"
+
+#: src/mainwindow.cpp:700
+#, kde-format
+msgctxt "@info:status"
+msgid "Spatial sound is on"
+msgstr "Ruimtelijk geluid staat aan"
+
+#: src/mainwindow.cpp:705
+#, kde-format
+msgctxt "@info:status"
+msgid "Spatial sound does not work"
+msgstr "Ruimtelijk geluid werkt niet"
+
+#: src/mainwindow.cpp:712
+#, kde-format
+msgctxt "@action:button"
+msgid "Turn Off"
+msgstr "Uitschakelen"
+
+#: src/mainwindow.cpp:712
+#, kde-format
+msgctxt "@action:button"
+msgid "Turn On"
+msgstr "Inschakelen"
+
+#: src/mainwindow.cpp:782
+#, kde-format
+msgid "No profiles yet"
+msgstr "Nog geen profielen"
+
+#: src/mainwindow.cpp:789
+#, kde-format
+msgid ""
+"Import a SOFA file, or drop one on this window. Many universities share "
+"measured profiles for free."
+msgstr ""
+"Importeer een SOFA-bestand, of sleep er een naar dit venster. Veel "
+"universiteiten delen gemeten profielen gratis."
+
+#: src/mainwindow.cpp:791
+#, kde-format
+msgid "Reading the profile…"
+msgstr "Het profiel wordt gelezen…"
+
+#: src/mainwindow.cpp:799
+#, kde-format
+msgctxt "@item distance range"
+msgid "%1 to %2 m"
+msgstr "%1 tot %2 m"
+
+#: src/mainwindow.cpp:800
+#, kde-format
+msgctxt "@item distance"
+msgid "%1 m"
+msgstr "%1 m"
+
+#: src/mainwindow.cpp:801
+#, kde-format
+msgctxt "@label"
+msgid "Measured on:"
+msgstr "Gemeten bij:"
+
+#: src/mainwindow.cpp:801
+#, kde-format
+msgctxt "@label"
+msgid "Title:"
+msgstr "Titel:"
+
+#: src/mainwindow.cpp:802
+#, kde-format
+msgctxt "@label"
+msgid "License:"
+msgstr "Licentie:"
+
+#: src/mainwindow.cpp:802
+#, kde-format
+msgctxt "@label"
+msgid "Made by:"
+msgstr "Gemaakt door:"
+
+#: src/mainwindow.cpp:803
+#, kde-format
+msgctxt "@label"
+msgid "Filters:"
+msgstr "Filters:"
+
+#: src/mainwindow.cpp:804
+#, kde-format
+msgid "%1 directions, %2 samples at %3 Hz"
+msgstr "%1 richtingen, %2 samples op %3 Hz"
+
+#: src/mainwindow.cpp:808
+#, kde-format
+msgctxt "@label"
+msgid "Distance:"
+msgstr "Afstand:"
+
+#: src/mainwindow.cpp:830
+#, kde-format
+msgid "What each ear hears from angle %1, height %2:"
+msgstr "Wat elk oor hoort vanuit hoek %1, hoogte %2:"
+
+#: src/mainwindow.cpp:869
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Angle of %1"
+msgstr "Hoek van %1"
+
+#: src/mainwindow.cpp:874
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Height of %1"
+msgstr "Hoogte van %1"
+
+#: src/mainwindow.cpp:883
+#, kde-format
+msgctxt "@item:valuesuffix metre"
+msgid " m"
+msgstr " m"
+
+#: src/mainwindow.cpp:884
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Distance of %1"
+msgstr "Afstand van %1"
+
+#: src/mainwindow.cpp:896
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Level of %1"
+msgstr "Niveau van %1"
+
+#: src/mainwindow.cpp:904
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Hear this speaker"
+msgstr "Deze luidspreker beluisteren"
+
+#: src/mainwindow.cpp:905
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Hear %1"
+msgstr "%1 beluisteren"
+
+#: src/mainwindow.cpp:942
+#, kde-format
+msgctxt "@item:inlistbox output device"
+msgid "The device that was in use before"
+msgstr "Het apparaat dat al in gebruik was"
+
+#: src/mainwindow.cpp:949
+#, kde-format
+msgctxt "@item:inlistbox output device"
+msgid "%1 (not connected)"
+msgstr "%1 (niet aangesloten)"
+
+#: src/mainwindow.cpp:985
+#, kde-format
+msgid "This profile is used by: %1. Choose another profile there first."
+msgstr ""
+"Dit profiel wordt gebruikt door: %1. Kies daar eerst een ander profiel."
+
+#: src/mainwindow.cpp:991
+#, kde-format
+msgid "Move the profile “%1” to the trash?"
+msgstr "Het profiel “%1” naar de prullenbak verplaatsen?"
+
+#: src/mainwindow.cpp:992
+#, kde-format
+msgctxt "@title:window"
+msgid "Remove Profile"
+msgstr "Profiel verwijderen"
+
+#: src/mainwindow.cpp:993
+#, kde-format
+msgctxt "@action:button"
+msgid "Move to Trash"
+msgstr "Naar prullenbak verplaatsen"
+
+#: src/mainwindow.cpp:1002
+#, kde-format
+msgctxt "@title:window"
+msgid "Import Profiles"
+msgstr "Profielen importeren"
+
+#: src/mainwindow.cpp:1002
+#, kde-format
+msgid "SOFA profiles (*.sofa);;All files (*)"
+msgstr "SOFA-profielen (*.sofa);;Alle bestanden (*)"
+
+#: src/mainwindow.cpp:1008
+#, kde-format
+msgid "Importing a profile…"
+msgid_plural "Importing %1 profiles…"
+msgstr[0] "Profiel importeren…"
+msgstr[1] "%1 profielen importeren…"
+
+#: src/mainwindow.cpp:1024
+#, kde-format
+msgid "The profile has been imported."
+msgid_plural "%1 profiles have been imported."
+msgstr[0] "Het profiel is geïmporteerd."
+msgstr[1] "%1 profielen zijn geïmporteerd."
+
+#: src/mainwindow.cpp:1026
+#, kde-format
+msgid "Not everything could be imported."
+msgstr "Niet alles kon worden geïmporteerd."
+
+#: src/mainwindow.cpp:1044
+#, kde-format
+msgid "The profile cannot be used for a test sound."
+msgstr "Met dit profiel kan geen testgeluid worden gemaakt."
+
+#: src/mainwindow.cpp:1068
+#, kde-format
+msgid ""
+"SpatialSquid restarts to show every part of the window in the new language. "
+"Restart now?"
+msgstr ""
+"SpatialSquid start opnieuw om het hele venster in de nieuwe taal te tonen. "
+"Nu opnieuw starten?"
+
+#: src/mainwindow.cpp:1069
+#, kde-format
+msgctxt "@title:window"
+msgid "Change Language"
+msgstr "Taal wijzigen"
+
+#: src/mainwindow.cpp:1070
+#, kde-format
+msgctxt "@action:button"
+msgid "Restart Now"
+msgstr "Nu opnieuw starten"
+
+#: src/mainwindow.cpp:1071
+#, kde-format
+msgctxt "@action:button"
+msgid "Later"
+msgstr "Later"
+
+#: src/mainwindow.cpp:1081
+#, kde-format
+msgid ""
+"Could not restart SpatialSquid. The new language is used the next time it "
+"starts."
+msgstr ""
+"SpatialSquid kon niet opnieuw starten. De nieuwe taal wordt de volgende keer "
+"gebruikt."
+
+#: src/profilelibrary.cpp:108
+#, kde-format
+msgid "%1: this is not a file."
+msgstr "%1: dit is geen bestand."
+
+#: src/profilelibrary.cpp:115
+#, kde-format
+msgid "The folder %1 cannot be created."
+msgstr "De map %1 kan niet worden gemaakt."
+
+#: src/profilelibrary.cpp:133
+#, kde-format
+msgid "%1: there are too many files with this name."
+msgstr "%1: er zijn te veel bestanden met deze naam."
+
+#: src/profilelibrary.cpp:155
+#, kde-format
+msgid "This profile is part of the system."
+msgstr "Dit profiel hoort bij het systeem."
+
+#: src/profileplots.cpp:41
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Measured directions"
+msgstr "Gemeten richtingen"
+
+#: src/profileplots.cpp:42
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Every dot is a measured direction. Click to choose the direction for the "
+"graph below."
+msgstr ""
+"Elke stip is een gemeten richting. Klik om de richting voor de grafiek "
+"eronder te kiezen."
+
+#: src/profileplots.cpp:101 src/profileplots.cpp:105
+#, kde-format
+msgctxt "@label direction"
+msgid "Rear"
+msgstr "Achter"
+
+#: src/profileplots.cpp:102
+#, kde-format
+msgctxt "@label direction"
+msgid "Left"
+msgstr "Links"
+
+#: src/profileplots.cpp:103
+#, kde-format
+msgctxt "@label direction"
+msgid "Front"
+msgstr "Voor"
+
+#: src/profileplots.cpp:104
+#, kde-format
+msgctxt "@label direction"
+msgid "Right"
+msgstr "Rechts"
+
+#: src/profileplots.cpp:171
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Level per frequency for both ears"
+msgstr "Niveau per frequentie voor beide oren"
+
+#: src/profileplots.cpp:210
+#, kde-format
+msgctxt "@label unit"
+msgid "dB"
+msgstr "dB"
+
+#: src/profileplots.cpp:259
+#, kde-format
+msgctxt "@label ear"
+msgid "Left ear"
+msgstr "Linkeroor"
+
+#: src/profileplots.cpp:259
+#, kde-format
+msgctxt "@label ear"
+msgid "Right ear"
+msgstr "Rechteroor"
+
+#: src/roomview.cpp:30
+#, kde-format
+msgctxt "@label accessible name"
+msgid "Speaker positions"
+msgstr "Plaats van de luidsprekers"
+
+#: src/roomview.cpp:110
+#, kde-format
+msgctxt "@label direction in the room"
+msgid "Front"
+msgstr "Voor"
+
+#: src/roomview.cpp:111
+#, kde-format
+msgctxt "@label direction in the room"
+msgid "Rear"
+msgstr "Achter"
+
+#: src/setup.cpp:34
+msgctxt "@item loudspeaker"
+msgid "Front left"
+msgstr "Linksvoor"
+
+#: src/setup.cpp:35
+msgctxt "@item loudspeaker"
+msgid "Front right"
+msgstr "Rechtsvoor"
+
+#: src/setup.cpp:36
+msgctxt "@item loudspeaker"
+msgid "Center"
+msgstr "Midden"
+
+#: src/setup.cpp:37
+msgctxt "@item loudspeaker"
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: src/setup.cpp:38
+msgctxt "@item loudspeaker"
+msgid "Side left"
+msgstr "Links opzij"
+
+#: src/setup.cpp:39
+msgctxt "@item loudspeaker"
+msgid "Side right"
+msgstr "Rechts opzij"
+
+#: src/setup.cpp:40
+msgctxt "@item loudspeaker"
+msgid "Rear left"
+msgstr "Linksachter"
+
+#: src/setup.cpp:41
+msgctxt "@item loudspeaker"
+msgid "Rear right"
+msgstr "Rechtsachter"
+
+#: src/setup.cpp:42
+msgctxt "@item loudspeaker"
+msgid "Top front left"
+msgstr "Linksvoor boven"
+
+#: src/setup.cpp:43
+msgctxt "@item loudspeaker"
+msgid "Top front right"
+msgstr "Rechtsvoor boven"
+
+#: src/setup.cpp:44
+msgctxt "@item loudspeaker"
+msgid "Top rear left"
+msgstr "Linksachter boven"
+
+#: src/setup.cpp:45
+msgctxt "@item loudspeaker"
+msgid "Top rear right"
+msgstr "Rechtsachter boven"
+
+#: src/setup.cpp:64
+#, kde-format
+msgctxt "@item speaker layout"
+msgid "Stereo"
+msgstr "Stereo"
+
+#: src/setup.cpp:66
+#, kde-format
+msgctxt "@item speaker layout"
+msgid "5.1 surround"
+msgstr "5.1-surround"
+
+#: src/setup.cpp:68
+#, kde-format
+msgctxt "@item speaker layout"
+msgid "7.1 surround"
+msgstr "7.1-surround"
+
+#: src/setup.cpp:70
+#, kde-format
+msgctxt "@item speaker layout"
+msgid "7.1.4 with height"
+msgstr "7.1.4 met hoogte"
+
+#: src/setup.cpp:191
+#, kde-format
+msgctxt "@item name of a setup without a name"
+msgid "Untitled"
+msgstr "Naamloos"
+
+#: src/sofafile.cpp:35
+#, kde-format
+msgid "The file cannot be read."
+msgstr "Het bestand kan niet worden gelezen."
+
+#: src/sofafile.cpp:37
+#, kde-format
+msgid "This is not a SOFA file, or it is damaged."
+msgstr "Dit is geen SOFA-bestand, of het is beschadigd."
+
+#: src/sofafile.cpp:39
+#, kde-format
+msgid "There is not enough memory to read the file."
+msgstr "Er is te weinig geheugen om het bestand te lezen."
+
+#: src/sofafile.cpp:41
+#, kde-format
+msgid "The file uses a SOFA feature that is not supported."
+msgstr "Het bestand gebruikt een SOFA-functie die niet wordt ondersteund."
+
+#: src/sofafile.cpp:46
+#, kde-format
+msgid ""
+"The file does not contain headphone filters (convention SimpleFreeFieldHRIR)."
+msgstr ""
+"Het bestand bevat geen hoofdtelefoonfilters (conventie SimpleFreeFieldHRIR)."
+
+#: src/sofafile.cpp:48
+#, kde-format
+msgid ""
+"The measurements in the file are laid out in a way that is not supported "
+"(error %1)."
+msgstr ""
+"De metingen in het bestand zijn ingedeeld op een manier die niet wordt "
+"ondersteund (fout %1)."
