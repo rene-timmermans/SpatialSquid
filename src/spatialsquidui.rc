@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="spatialsquid" version="1"
+     xmlns="http://www.kde.org/standards/kxmlgui/1.0"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.kde.org/standards/kxmlgui/1.0 http://www.kde.org/standards/kxmlgui/1.0/kxmlgui.xsd">
+  <MenuBar>
+    <Menu name="file">
+      <Action name="import_profiles" append="open_merge"/>
+    </Menu>
+    <Menu name="profile">
+      <text>&amp;Profile</text>
+      <Action name="use_profile"/>
+      <Action name="remove_profile"/>
+      <Separator/>
+      <Action name="find_profiles"/>
+    </Menu>
+    <Menu name="setup">
+      <text>S&amp;etup</text>
+      <Action name="toggle_spatial"/>
+      <Separator/>
+      <Action name="setup_new"/>
+      <Action name="setup_duplicate"/>
+      <Action name="setup_rename"/>
+      <Action name="setup_delete"/>
+      <Separator/>
+      <Action name="reset_speakers"/>
+    </Menu>
+    <Menu name="settings">
+      <Action name="options_language"/>
+    </Menu>
+  </MenuBar>
+  <ToolBar name="mainToolBar" hidden="true">
+    <text>Main Toolbar</text>
+    <Action name="import_profiles"/>
+    <Action name="toggle_spatial"/>
+  </ToolBar>
+</gui>

@@ -1,0 +1,198 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - po/**
+      - icons/**
+      - autotests/**
+      - itests/**
+      - packaging/**
+      - CMakeLists.txt
+      - com.infodatek.*
+      - LICENSE
+      - docs/releases/**
+      - .github/workflows/release.yml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spatialsquid-release-${{ github.ref }}
+  # A new push to a pull request replaces the running build; a build on main is always finished.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.archive.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Create the source archive
+        id: archive
+        run: |
+          version=$(sed -n 's/^project(spatialsquid VERSION \([0-9.]*\) .*/\1/p' CMakeLists.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -s "docs/releases/$version.md"
+          grep -qF "## [$version](" CHANGELOG.md
+          grep -qxF "pkgver=$version" packaging/arch/PKGBUILD
+          grep -qF "spatialsquid ($version-1)" packaging/debian/changelog
+          grep -qE "^Version: +$version$" packaging/fedora/spatialsquid.spec
+          grep -qF "<release version=\"$version\"" com.infodatek.spatialsquid.metainfo.xml
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          git archive --format=tar.gz --prefix="spatialsquid-$version/" --output="spatialsquid-$version.tar.gz" HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source
+          path: spatialsquid-*.tar.gz
+          if-no-files-found: error
+
+  linux:
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { family: debian, image: 'debian:trixie' }
+          - { family: ubuntu, image: 'ubuntu:26.04' }
+          - { family: fedora, image: 'fedora:45' }
+          - { family: arch, image: 'archlinux:latest' }
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: source }
+      - name: Test and build the package
+        env:
+          VERSION: ${{ needs.source.outputs.version }}
+          FAMILY: ${{ matrix.family }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          tar xzf "spatialsquid-$VERSION.tar.gz"
+          docker run --rm -v "$PWD:/workspace" -w /workspace "$IMAGE" \
+            bash "spatialsquid-$VERSION/packaging/build-linux.sh" "$FAMILY" "$VERSION"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ matrix.family }}
+          path: packages/*
+          if-no-files-found: error
+
+  installed:
+    needs: [source, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { artifact: debian, family: debian, image: 'debian:trixie' }
+          - { artifact: ubuntu, family: debian, image: 'ubuntu:26.04' }
+          - { artifact: fedora, family: fedora, image: 'fedora:45' }
+          - { artifact: arch, family: arch, image: 'archlinux:latest' }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: packages
+      - name: Install, start and remove in a clean container
+        env:
+          VERSION: ${{ needs.source.outputs.version }}
+          FAMILY: ${{ matrix.family }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          docker run --rm -v "$PWD/packages:/packages:ro" -v "$PWD/packaging/test-linux.sh:/test-linux.sh:ro" \
+            -w /packages "$IMAGE" bash /test-linux.sh "$FAMILY" "$VERSION"
+
+  sanitizers:
+    # SOFA files come from the internet: read them with memory checks on.
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build and test with AddressSanitizer and UndefinedBehaviorSanitizer
+        run: |
+          docker run --rm -v "$PWD:/source:ro" archlinux:latest bash -euo pipefail -c '
+            pacman -Syu --noconfirm --needed base-devel cmake ninja extra-cmake-modules gettext \
+              qt6-base kxmlgui kconfigwidgets kiconthemes kcrash ki18n libmysofa >/dev/null
+            cmake -S /source -B /build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSPATIALSQUID_SANITIZE=ON -DBUILD_TESTING=ON
+            cmake --build /build
+            ASAN_OPTIONS=detect_leaks=0 ctest --test-dir /build -R "coretest|guitest" --output-on-failure'
+
+  all-checks:
+    # The one check that main requires: green only when every job above succeeded.
+    if: always()
+    needs: [source, linux, installed, sanitizers]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Every build and test must have succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do test "$result" = success; done
+
+  publish:
+    needs: [source, installed, sanitizers]
+    # Only a push to main publishes, and only a version that is not released yet.
+    # A pull request or a manual run builds and tests everything without publishing.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - id: existing
+        name: Check whether this version is already released
+        run: |
+          tag="v$VERSION"
+          if draft=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$draft" = true ]; then
+              echo "::error::$tag exists as an unfinished draft. Check and remove it, then run again."
+              exit 1
+            fi
+            echo "::notice::$tag is already released; existing tags and downloads stay unchanged."
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.existing.outputs.publish == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - if: steps.existing.outputs.publish == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: downloads
+          merge-multiple: true
+      - if: steps.existing.outputs.publish == 'true'
+        name: Check that every package is there
+        run: |
+          cd downloads
+          for file in "spatialsquid-$VERSION.tar.gz" "spatialsquid-$VERSION-1-x86_64.pkg.tar.zst" \
+                      "spatialsquid_$VERSION-1.debian13_amd64.deb" "spatialsquid_$VERSION-1.ubuntu26.04_amd64.deb" \
+                      "spatialsquid-$VERSION-1.fc45.x86_64.rpm"; do
+            test -s "$file"
+          done
+          test "$(ls | wc -l)" = 5
+      - if: steps.existing.outputs.publish == 'true'
+        name: Sign build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: downloads/*
+      - if: steps.existing.outputs.publish == 'true'
+        name: Publish the tested packages
+        run: |
+          (cd downloads && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .)
+          tag="v$VERSION"
+          gh release create "$tag" downloads/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "SpatialSquid $VERSION" --notes-file "docs/releases/$VERSION.md" --draft
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease=false --latest

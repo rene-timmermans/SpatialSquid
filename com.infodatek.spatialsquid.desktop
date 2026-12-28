@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=SpatialSquid
+GenericName=Headphone Spatial Sound
+GenericName[nl]=Ruimtelijk geluid voor hoofdtelefoons
+Comment=Spatial sound for headphones with AES69 (SOFA) profiles
+Comment[nl]=Ruimtelijk geluid voor hoofdtelefoons met AES69-profielen (SOFA)
+Exec=spatialsquid %F
+Icon=com.infodatek.spatialsquid
+Terminal=false
+Categories=Qt;KDE;AudioVideo;Audio;
+Keywords=sofa;aes69;hrtf;hrir;headphones;surround;binaural;pipewire;
+Keywords[nl]=sofa;aes69;hrtf;hrir;hoofdtelefoon;koptelefoon;surround;binauraal;pipewire;
+MimeType=application/x-sofa;
