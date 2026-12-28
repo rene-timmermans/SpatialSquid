@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds and tests one native package in a clean container, as root:
-#   packaging/build-linux.sh debian|ubuntu|fedora|arch VERSION
+#   packaging/build-linux.sh debian|ubuntu|fedora|arch|steamos VERSION
 # Expects spatialsquid-VERSION.tar.gz in the current directory and leaves the
 # package in ./packages.
 set -euo pipefail
@@ -46,8 +46,9 @@ fedora)
     check_log /tmp/build.log
     find ~/rpmbuild/RPMS -name "spatialsquid-$version-*.rpm" -exec cp {} "$work/packages/" \;
     ;;
-arch)
-    pacman -Syu --noconfirm --needed base-devel >/dev/null
+arch|steamos)
+    if [ "$family" = steamos ]; then bash "$source_dir/packaging/steamos/prepare.sh"; else pacman -Syu --noconfirm >/dev/null; fi
+    pacman -S --noconfirm --needed base-devel >/dev/null
     useradd -m builder
     echo 'builder ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/builder
     cp "$source_dir/packaging/arch/PKGBUILD" "spatialsquid-$version.tar.gz" /home/builder/
@@ -55,7 +56,10 @@ arch)
     echo 'OPTIONS+=(!debug)' >/home/builder/.makepkg.conf
     su builder -c 'cd && makepkg --syncdeps --noconfirm' 2>&1 | tee /tmp/build.log
     check_log /tmp/build.log
-    cp /home/builder/spatialsquid-"$version"-*.pkg.tar.zst "$work/packages/"
+    package=$(ls /home/builder/spatialsquid-"$version"-*.pkg.tar.zst)
+    pacman -Qip "$package" | grep -E 'qt6-base>=6\.[0-9]+'
+    # The packages for Arch and SteamOS differ, so the name says which one it is.
+    cp "$package" "$work/packages/spatialsquid-$family-${package##*/spatialsquid-}"
     ;;
 *) echo "unknown family $family"; exit 1 ;;
 esac

@@ -64,6 +64,7 @@ jobs:
           - { family: ubuntu, image: 'ubuntu:26.04' }
           - { family: fedora, image: 'fedora:45' }
           - { family: arch, image: 'archlinux:latest' }
+          - { family: steamos, image: 'archlinux:latest' }
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with: { name: source }
@@ -94,6 +95,7 @@ jobs:
           - { artifact: ubuntu, family: debian, image: 'ubuntu:26.04' }
           - { artifact: fedora, family: fedora, image: 'fedora:45' }
           - { artifact: arch, family: arch, image: 'archlinux:latest' }
+          - { artifact: steamos, family: steamos, image: 'archlinux:latest' }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -106,8 +108,8 @@ jobs:
           FAMILY: ${{ matrix.family }}
           IMAGE: ${{ matrix.image }}
         run: |
-          docker run --rm -v "$PWD/packages:/packages:ro" -v "$PWD/packaging/test-linux.sh:/test-linux.sh:ro" \
-            -w /packages "$IMAGE" bash /test-linux.sh "$FAMILY" "$VERSION"
+          docker run --rm -v "$PWD/packages:/packages:ro" -v "$PWD/packaging:/packaging:ro" \
+            -w /packages "$IMAGE" bash /packaging/test-linux.sh "$FAMILY" "$VERSION"
 
   sanitizers:
     # SOFA files come from the internet: read them with memory checks on.
@@ -178,12 +180,13 @@ jobs:
         name: Check that every package is there
         run: |
           cd downloads
-          for file in "spatialsquid-$VERSION.tar.gz" "spatialsquid-$VERSION-1-x86_64.pkg.tar.zst" \
+          for file in "spatialsquid-$VERSION.tar.gz" "spatialsquid-arch-$VERSION-1-x86_64.pkg.tar.zst" \
+                      "spatialsquid-steamos-$VERSION-1-x86_64.pkg.tar.zst" \
                       "spatialsquid_$VERSION-1.debian13_amd64.deb" "spatialsquid_$VERSION-1.ubuntu26.04_amd64.deb" \
                       "spatialsquid-$VERSION-1.fc45.x86_64.rpm"; do
             test -s "$file"
           done
-          test "$(ls | wc -l)" = 5
+          test "$(ls | wc -l)" = 6
       - if: steps.existing.outputs.publish == 'true'
         name: Sign build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2

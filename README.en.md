@@ -39,10 +39,14 @@ The package manager installs PipeWire, Qt, KDE Frameworks and the other parts it
 
 | Distribution | Install | Remove |
 |---|---|---|
-| Arch Linux | `sudo pacman -U ./spatialsquid-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -R spatialsquid` |
+| Arch Linux | `sudo pacman -U ./spatialsquid-arch-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -R spatialsquid` |
+| SteamOS 3.9 (Steam Deck) | `sudo pacman -U ./spatialsquid-steamos-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -R spatialsquid` |
 | Debian 13 | `sudo apt install ./spatialsquid_<version>-1.debian13_amd64.deb` | `sudo apt remove spatialsquid` |
 | Ubuntu 26.04 | `sudo apt install ./spatialsquid_<version>-1.ubuntu26.04_amd64.deb` | `sudo apt remove spatialsquid` |
 | Fedora 45 | `sudo dnf install ./spatialsquid-<version>-1.fc45.x86_64.rpm` | `sudo dnf remove spatialsquid` |
+
+SteamOS has its own package; the Arch package does not work there. Make the system writable first with
+`sudo steamos-readonly disable`. After a SteamOS update you may have to install SpatialSquid again.
 
 Your sound has to go through PipeWire and WirePlumber, which is the default in recent versions of KDE Plasma. Ubuntu
 needs the *universe* package source. One profile is included; find more with `Profile → Find Profiles Online`.
@@ -55,6 +59,8 @@ Turn SpatialSquid off before you remove it. Your data is in `~/.local/share/spat
 English and Dutch, in `Settings → Language`.
 
 ## What's new
+
+**[0.1.1](https://github.com/rene-timmermans/SpatialSquid/releases/tag/v0.1.1)** Now for the Steam Deck too, with its own package for SteamOS.
 
 **[0.1.0](https://github.com/rene-timmermans/SpatialSquid/releases/tag/v0.1.0)** The first version.
 

@@ -1,5 +1,5 @@
 Name:           spatialsquid
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Spatial sound for headphones with AES69 (SOFA) profiles
 License:        GPL-3.0-or-later
@@ -79,5 +79,8 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/com.infodatek.spatial
 %{_datadir}/icons/hicolor/*/apps/com.infodatek.spatialsquid.*
 
 %changelog
+* Mon Dec 28 2026 René Timmermans <rene.timmermans@gmail.com> - 0.1.1-1
+- Package for SteamOS, see CHANGELOG.md
+
 * Mon Dec 28 2026 René Timmermans <rene.timmermans@gmail.com> - 0.1.0-1
 - First release, see CHANGELOG.md

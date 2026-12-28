@@ -1,6 +1,6 @@
 # Maintainer: René Timmermans <rene.timmermans@gmail.com>
 pkgname=spatialsquid
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Spatial sound for headphones with AES69 (SOFA) profiles for KDE Plasma"
 arch=('x86_64')
@@ -28,6 +28,12 @@ check() {
 }
 
 package() {
+    # A Qt application does not start with an older Qt than it was built with,
+    # so let pacman refuse the package there.
+    local qt_version
+    qt_version=$(pacman -Q qt6-base | sed -E 's/^[^ ]+ ([0-9]+\.[0-9]+).*/\1/')
+    depends=("qt6-base>=${qt_version:-6.8}" "${depends[@]:1}")
+
     DESTDIR="$pkgdir" cmake --install build
     install -Dm644 "$pkgname-$pkgver/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 "$pkgname-$pkgver/CHANGELOG.md" "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
