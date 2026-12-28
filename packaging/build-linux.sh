@@ -15,8 +15,9 @@ mkdir -p "$work/packages"
 # is installed, so a skipped test means a broken build environment.
 check_log() {
     grep -q '100% tests passed' "$1"
-    if grep -q -E 'Skipped|\*\*\*Not Run' "$1"; then
-        echo "a test was skipped"; grep -E 'Skipped|Not Run' "$1"; exit 1
+    # Only the lines of ctest: pacman and makepkg also report things as skipped.
+    if grep -E 'Test +#[0-9]+:.*\*\*\*(Skipped|Not Run)' "$1"; then
+        echo "a test was skipped"; exit 1
     fi
 }
 
