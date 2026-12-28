@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs a package in a clean container, starts the application and removes
-# it again: test-linux.sh debian|fedora|arch VERSION, in the package's folder.
+# it again: test-linux.sh debian|fedora|arch|steamos VERSION, in the package's folder.
 set -euo pipefail
 family=$1
 version=$2
@@ -14,9 +14,9 @@ debian)
 fedora)
     dnf -y -q install --setopt=install_weak_deps=False ./spatialsquid-"$version"-*.rpm >/dev/null
     remove() { dnf -y -q remove spatialsquid >/dev/null; } ;;
-arch)
-    pacman -Syu --noconfirm >/dev/null
-    pacman -U --noconfirm ./spatialsquid-"$version"-*.pkg.tar.zst >/dev/null
+arch|steamos)
+    if [ "$family" = steamos ]; then bash "$(dirname "$0")/steamos/prepare.sh"; else pacman -Syu --noconfirm >/dev/null; fi
+    pacman -U --noconfirm ./spatialsquid-"$family-$version"-*.pkg.tar.zst >/dev/null
     remove() { pacman -R --noconfirm spatialsquid >/dev/null; } ;;
 esac
 
@@ -34,7 +34,7 @@ done
 case $family in
 debian) dpkg -L spatialsquid ;;
 fedora) rpm -ql spatialsquid ;;
-arch) pacman -Qlq spatialsquid ;;
+arch|steamos) pacman -Qlq spatialsquid ;;
 esac | grep '/nl/LC_MESSAGES/spatialsquid.mo$' >/dev/null
 code=0
 timeout 5 spatialsquid /usr/share/libmysofa/MIT_KEMAR_normal_pinna.sofa || code=$?

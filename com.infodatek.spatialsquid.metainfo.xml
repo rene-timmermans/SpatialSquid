@@ -30,6 +30,11 @@
   </screenshots>
   <launchable type="desktop-id">com.infodatek.spatialsquid.desktop</launchable>
   <releases>
+    <release version="0.1.1" date="2026-12-28">
+      <description>
+        <p>SpatialSquid now also has a package for the Steam Deck.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-28">
       <description>
         <p>The first version: spatial sound for your headphones with AES69 (SOFA) profiles.</p>
