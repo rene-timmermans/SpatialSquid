@@ -20,7 +20,7 @@
     <screenshot type="default">
       <caption>Profiles with their measured directions and what each ear hears</caption>
       <caption xml:lang="nl">Profielen met de gemeten richtingen en wat elk oor hoort</caption>
-      <image type="source" width="1100" height="780">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/profiles.png</image>
+      <image type="source" width="1480" height="830">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/profiles.png</image>
     </screenshot>
     <screenshot>
       <caption>Virtual speakers around your head</caption>
