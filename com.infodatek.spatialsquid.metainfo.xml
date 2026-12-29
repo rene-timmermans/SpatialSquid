@@ -23,9 +23,9 @@
       <image type="source" width="1480" height="830">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/profiles.png</image>
     </screenshot>
     <screenshot>
-      <caption>Virtual speakers around your head</caption>
-      <caption xml:lang="nl">Virtuele luidsprekers om je hoofd</caption>
-      <image type="source" width="1100" height="780">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/speakers.png</image>
+      <caption>Two virtual speakers in a stereo setup</caption>
+      <caption xml:lang="nl">Twee virtuele luidsprekers in een stereo-opstelling</caption>
+      <image type="source" width="1480" height="830">https://raw.githubusercontent.com/rene-timmermans/SpatialSquid/main/docs/screenshots/speakers.png</image>
     </screenshot>
   </screenshots>
   <launchable type="desktop-id">com.infodatek.spatialsquid.desktop</launchable>
